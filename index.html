@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savage iStore — Premium Apple Tech & Flexible Payments</title>
+  <meta name="description" content="Savage iStore is your trusted destination for new and certified pre-owned iPhones (XR to latest), iPads, MacBooks, and Apple accessories with flexible installment plans starting from 40% down.">
+  <meta property="og:title" content="Savage iStore — Elite Tech. Savage Deals.">
+  <meta property="og:description" content="We Buy. We Sell. We Deliver. Premium Apple gadgets with flexible 3, 6, and 12-month payment plans.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-primary: #f8f6f2;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #f0ede8;
+      --coral-dark: #e8492e;
+      --coral-mid: #ff5a3c;
+      --coral-light: #ff7b5c;
+      --navy-dark: #0a1628;
+      --navy-mid: #132037;
+      --navy-light: #1a2d4a;
+      --gold-primary: #f0b82e;
+      --gold-light: #f5c94d;
+      --gold-dark: #d4a018;
+      --gold-text: #9a6b00;
+      --gold-glow: #ffd700;
+      --text-muted: rgba(10, 22, 40, 0.66);
+      --border-soft: rgba(255, 90, 60, 0.14);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--navy-dark);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      max-width: 100%;
+      font-weight: 400;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--coral-mid);
+      outline-offset: 2px;
+    }
+
+    .hero-slider {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .hero-slider .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0;
+      transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: opacity;
+    }
+
+    .hero-slider .slide.active { opacity: 1; }
+
+    .slide-bg-1 { background-color: #132037; }
+    .slide-bg-2 { background-color: #0a1628; }
+    .slide-bg-3 { background-color: #1a2d4a; }
+
+    .hero-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 1;
+      background: linear-gradient(
+        135deg,
+        rgba(10, 22, 40, 0.68) 0%,
+        rgba(10, 22, 40, 0.45) 40%,
+        rgba(10, 22, 40, 0.35) 70%,
+        rgba(10, 22, 40, 0.58) 100%
+      );
+      pointer-events: none;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 120;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+      transition: background 0.35s ease, padding 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    nav::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 160px;
+      background: linear-gradient(to bottom, rgba(10,22,40,0.88) 10%, rgba(10,22,40,0.45) 55%, transparent 100%);
+      z-index: -1;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(10, 22, 40, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 16px 48px;
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 30px rgba(10, 22, 40, 0.16);
+    }
+
+    nav.scrolled::after { opacity: 0; }
+
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--coral-mid), var(--gold-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-right a {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      opacity: 0.85;
+      transition: color 0.25s, opacity 0.25s, transform 0.25s;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-right a:hover { opacity: 1; color: var(--gold-glow); }
+    .nav-right a.nav-active { opacity: 1; color: var(--gold-primary); font-weight: 600; }
+
+    .nav-cta {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 2px solid var(--coral-mid);
+      padding: 10px 22px;
+      color: #ffffff !important;
+      opacity: 1 !important;
+      background: var(--coral-mid);
+      transition: all 0.3s !important;
+      font-weight: 600;
+      border-radius: 3px;
+    }
+    .nav-cta:hover {
+      background: var(--coral-light) !important;
+      border-color: var(--coral-light) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(255,90,60,0.3);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      z-index: 200;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .hamburger:hover { background: rgba(255, 255, 255, 0.2); }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 2px;
+      transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), opacity 0.3s, background 0.3s;
+      transform-origin: center;
+    }
+
+    .hamburger.open { background: transparent; border-color: transparent; }
+    .hamburger.open span { background: var(--navy-dark); }
+    .hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .nav-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 40, 0.55);
+      z-index: 110;
+      backdrop-filter: none;
+    }
+    .nav-backdrop.visible { display: block; }
+
+    #scroll-container { position: relative; z-index: 10; }
+
+    .section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 104px 48px;
+      position: relative;
+    }
+
+    .section-inner {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      min-width: 0;
+    }
+
+    #section-hero {
+      align-items: flex-end;
+      min-height: 100vh;
+      min-height: 100svh;
+      z-index: 5;
+      padding-bottom: 80px;
+    }
+
+    .hero-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      min-width: 0;
+    }
+
+    .hero-headline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(54px, 12vw, 184px);
+      line-height: 0.88;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow: 0 4px 40px rgba(0,0,0,0.4);
+    }
+
+    .hero-headline .line { display: block; }
+    .hero-headline .stroke { -webkit-text-stroke: 2px #ffffff; color: transparent; text-shadow: none; }
+
+    .hero-mobile-actions {
+      display: none;
+      margin-top: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-sub {
+      background: rgba(10, 22, 40, 0.45);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 26px 32px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 6px;
+      flex-shrink: 0;
+      max-width: 360px;
+    }
+
+    .hero-sub p {
+      font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(255,255,255,0.9); line-height: 2.1; font-weight: 500;
+    }
+
+    .hero-sub .year {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: var(--gold-glow);
+      margin-bottom: 4px;
+    }
+
+    .hero-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .hero-dot {
+      width: 22px;
+      height: 3px;
+      background: rgba(255,255,255,0.3);
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.3s, width 0.3s;
+    }
+
+    .hero-dot.active {
+      width: 34px;
+      background: var(--gold-primary);
+    }
+
+    .scroll-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      text-decoration: none;
+    }
+    .scroll-indicator span { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-primary); font-weight: 600; }
+    .scroll-line {
+      width: 40px; height: 2px;
+      background: linear-gradient(to left, var(--coral-mid), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleX(1); }
+      50% { opacity: 1; transform: scaleX(1.3); }
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+
+    nav .nav-logo { animation: fadeDown 0.7s 0.15s both; }
+    @media (min-width: 769px) { nav .nav-right { animation: fadeDown 0.7s 0.3s both; } }
+    .hero-headline .line:nth-child(1) { animation: fadeUp 0.9s 0.4s both; }
+    .hero-headline .line:nth-child(2) { animation: fadeUp 0.9s 0.55s both; }
+
+    .section-tag {
+      font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--coral-dark); margin-bottom: 18px; display: flex;
+      align-items: center; gap: 12px; font-weight: 700;
+    }
+    .section-tag::before { content: ''; width: 28px; height: 2px; background: var(--coral-mid); flex-shrink: 0; }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(38px, 6vw, 76px); font-weight: 800;
+      text-transform: uppercase; line-height: 0.92;
+      margin-bottom: 24px; color: var(--navy-dark);
+    }
+    .section-body { font-size: 15px; line-height: 1.8; color: var(--text-muted); max-width: 520px; margin-bottom: 32px; }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      margin-top: 32px;
+      padding-top: 32px;
+      border-top: 2px solid rgba(255,90,60,0.16);
+    }
+    .stat { display: flex; flex-direction: column; gap: 4px; }
+    .stat-val { font-family: 'Barlow Condensed', sans-serif; font-size: 38px; font-weight: 700; color: var(--coral-dark); line-height: 1; }
+    .stat-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+
+    .promise-card {
+      background: #ffffff;
+      color: var(--navy-dark);
+      border-radius: 10px;
+      padding: 34px;
+      box-shadow: 0 10px 35px rgba(10, 22, 40, 0.05);
+      border: 1px solid rgba(255, 90, 60, 0.16);
+      border-top: 4px solid var(--coral-mid);
+      min-width: 0;
+    }
+    .promise-card-kicker {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--coral-dark);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .promise-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--navy-dark);
+      margin-bottom: 24px;
+    }
+    .promise-list {
+      list-style: none;
+      display: grid;
+      gap: 15px;
+    }
+    .promise-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 90, 60, 0.1);
+    }
+    .promise-list li strong { color: var(--navy-dark); }
+    .promise-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .promise-badge {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 90, 60, 0.12);
+      color: var(--coral-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .calc-card {
+      background: #ffffff;
+      border: 1px solid rgba(255, 90, 60, 0.16);
+      border-top: 4px solid var(--gold-primary);
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 12px 38px rgba(10, 22, 40, 0.05);
+      min-width: 0;
+    }
+    .calc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .calc-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--navy-dark);
+    }
+    .calc-tag {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--coral-dark);
+      background: rgba(255, 90, 60, 0.1);
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+    .calc-field { margin-bottom: 18px; position: relative; }
+    .calc-field-label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .phone-picker { position: relative; width: 100%; }
+    .phone-picker-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-primary);
+      border: 1.5px solid rgba(10, 22, 40, 0.14);
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .phone-picker-trigger:hover {
+      border-color: var(--coral-mid);
+      background: #ffffff;
+    }
+    .phone-picker.open .phone-picker-trigger {
+      border-color: var(--coral-mid);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(255, 90, 60, 0.12);
+    }
+    .phone-picker-value {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .phone-picker-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--coral-mid), var(--gold-primary));
+      flex-shrink: 0;
+    }
+    .phone-picker-text { min-width: 0; flex: 1; }
+    .phone-picker-name {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .phone-picker-meta {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .phone-picker-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .phone-picker-price-pill {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--coral-dark);
+      background: rgba(255, 90, 60, 0.1);
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+    .phone-picker-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--navy-dark);
+      transition: transform 0.25s ease;
+    }
+    .phone-picker.open .phone-picker-chevron { transform: rotate(180deg); color: var(--coral-dark); }
+
+    .phone-picker-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid rgba(255, 90, 60, 0.24);
+      border-radius: 10px;
+      box-shadow: 0 22px 50px rgba(10, 22, 40, 0.14);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .phone-picker.open .phone-picker-menu { display: flex; }
+
+    .phone-picker-search-bar {
+      padding: 10px 12px;
+      background: var(--bg-primary);
+      border-bottom: 1px solid rgba(255, 90, 60, 0.12);
+    }
+    .phone-picker-search {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid rgba(10, 22, 40, 0.12);
+      border-radius: 6px;
+      background: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--navy-dark);
+    }
+    .phone-picker-search:focus { outline: none; border-color: var(--coral-mid); }
+
+    .phone-picker-list {
+      max-height: 290px;
+      overflow-y: auto;
+      padding: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .phone-picker-group {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--coral-dark);
+      padding: 10px 10px 4px;
+    }
+    .phone-picker-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.15s;
+    }
+    .phone-picker-option:hover { background: var(--bg-primary); }
+    .phone-picker-option.selected {
+      background: rgba(255, 90, 60, 0.09);
+    }
+    .phone-opt-left { min-width: 0; flex: 1; }
+    .phone-opt-name {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+    .phone-opt-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .phone-opt-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .phone-opt-price {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+    .phone-opt-down {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--coral-dark);
+    }
+    .phone-picker-empty {
+      padding: 20px 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .calc-input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid rgba(10, 22, 40, 0.14);
+      border-radius: 8px;
+      padding: 0 14px;
+      background: var(--bg-primary);
+      transition: border-color 0.2s;
+    }
+    .calc-input-wrap:focus-within { border-color: var(--coral-mid); background: #ffffff; }
+    .calc-currency {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--navy-dark);
+      margin-right: 8px;
+    }
+    .calc-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 11px 0;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy-dark);
+    }
+    .calc-input:focus { outline: none; }
+
+    .pill-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .pill-btn {
+      padding: 10px 8px;
+      border: 1.5px solid rgba(10, 22, 40, 0.14);
+      background: var(--bg-primary);
+      border-radius: 7px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy-dark);
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .pill-btn:hover { border-color: var(--coral-mid); background: #ffffff; }
+    .pill-btn.active {
+      background: var(--coral-mid);
+      border-color: var(--coral-mid);
+      color: #ffffff;
+    }
+
+    .calc-summary {
+      background: var(--bg-primary);
+      border: 1px solid rgba(240, 184, 46, 0.28);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin: 20px 0 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .calc-stat-label {
+      font-size: 10px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .calc-stat-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+    .calc-stat-val.highlight { color: var(--coral-dark); }
+    .calc-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, var(--coral-dark), var(--coral-mid));
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 8px 24px rgba(232, 73, 46, 0.25);
+      text-align: center;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(232, 73, 46, 0.35);
+    }
+
+    .specs-content { text-align: left; min-width: 0; }
+    .specs-list { list-style: none; margin-top: 24px; }
+    .specs-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,90,60,0.14);
+    }
+    .spec-name { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+    .spec-val { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; color: var(--gold-text); text-align: right; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .feature-item {
+      background: #ffffff;
+      border: 1px solid rgba(255,90,60,0.14);
+      border-radius: 8px;
+      padding: 30px 24px;
+      box-shadow: 0 4px 20px rgba(10, 22, 40, 0.04);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .feature-item:hover {
+      border-color: var(--coral-mid);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 34px rgba(10, 22, 40, 0.08);
+    }
+    .feature-num { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; color: var(--coral-dark); margin-bottom: 14px; letter-spacing: 0.1em; }
+    .feature-name { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700; text-transform: uppercase; margin-bottom: 10px; color: var(--navy-dark); }
+    .feature-desc { font-size: 13px; line-height: 1.7; color: var(--text-muted); }
+
+    #section-quote { align-items: center; justify-content: center; text-align: center; flex-direction: column; }
+    .quote-mark { font-family: 'Barlow Condensed', sans-serif; font-size: 120px; line-height: 0.6; color: var(--coral-mid); opacity: 0.2; margin-bottom: 20px; user-select: none; }
+    .quote-text { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(30px, 4.5vw, 58px); font-weight: 700; text-transform: uppercase; line-height: 1.08; max-width: 820px; margin: 0 auto 28px; color: var(--navy-dark); }
+    .quote-attr { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+    .quote-attr strong { color: var(--coral-dark); font-weight: 700; }
+
+    .categories-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .categories-header .section-title { margin-bottom: 0; }
+    .categories-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 360px;
+      line-height: 1.65;
+    }
+
+    .product-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .product-card {
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(10, 22, 40, 0.05);
+      transition: transform 0.28s, box-shadow 0.28s, border-color 0.28s;
+      border: 1.5px solid rgba(240,184,46,0.28);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      width: 100%;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 38px rgba(10, 22, 40, 0.1);
+      border-color: var(--coral-mid);
+    }
+    .product-card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--bg-tertiary);
+    }
+    .product-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .product-card:hover img { transform: scale(1.05); }
+    .product-card-info {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .product-card-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--navy-dark);
+      margin-bottom: 4px;
+    }
+    .product-card-desc {
+      font-size: 11px;
+      color: var(--coral-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-weight: 600;
+    }
+    .product-card-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, var(--coral-dark), var(--coral-mid));
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      border-radius: 7px;
+      box-shadow: 0 6px 18px rgba(232, 73, 46, 0.28);
+      transition: transform 0.25s, box-shadow 0.25s, background 0.25s, letter-spacing 0.25s;
+      margin-top: 4px;
+    }
+    .product-card:hover .product-card-action {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(232, 73, 46, 0.42);
+      background: linear-gradient(135deg, var(--coral-mid), var(--coral-light));
+      letter-spacing: 0.18em;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 40, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-panel {
+      background: var(--bg-primary);
+      width: 100%;
+      max-width: 960px;
+      max-height: 88vh;
+      max-height: 88dvh;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 90, 60, 0.18);
+      border-top: 4px solid var(--coral-mid);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 30px 80px rgba(10, 22, 40, 0.25);
+    }
+
+    .modal-head {
+      background: #ffffff;
+      color: var(--navy-dark);
+      padding: 20px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid rgba(255, 90, 60, 0.12);
+    }
+    .modal-head-kicker {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--coral-dark);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .modal-head h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1;
+      color: var(--navy-dark);
+    }
+    .modal-close {
+      background: var(--bg-primary);
+      border: 1px solid rgba(10, 22, 40, 0.14);
+      color: var(--navy-dark);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .modal-close:hover {
+      background: var(--coral-mid);
+      border-color: var(--coral-mid);
+      color: #ffffff;
+    }
+
+    .modal-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 26px;
+      background: #ffffff;
+      border-bottom: 1px solid rgba(255, 90, 60, 0.12);
+    }
+    .modal-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      max-width: 100%;
+      padding-bottom: 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .modal-tab {
+      border: 1.5px solid rgba(10, 22, 40, 0.12);
+      background: var(--bg-primary);
+      color: var(--navy-dark);
+      padding: 7px 14px;
+      border-radius: 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .modal-tab:hover { border-color: var(--coral-mid); background: #ffffff; }
+    .modal-tab.active {
+      background: var(--coral-mid);
+      border-color: var(--coral-mid);
+      color: #ffffff;
+    }
+
+    .modal-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 300px;
+    }
+    .modal-search {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid rgba(10, 22, 40, 0.14);
+      border-radius: 6px;
+      background: var(--bg-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: var(--navy-dark);
+    }
+    .modal-search:focus { outline: none; border-color: var(--coral-mid); background: #ffffff; }
+    .modal-count {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .modal-body {
+      padding: 20px 26px 26px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .device-card {
+      background: #ffffff;
+      border: 1px solid rgba(255, 90, 60, 0.14);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 3px 14px rgba(10, 22, 40, 0.03);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      min-width: 0;
+    }
+    .device-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--coral-mid);
+      box-shadow: 0 10px 24px rgba(10, 22, 40, 0.07);
+    }
+    .device-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .device-gen {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--coral-dark);
+      margin-bottom: 3px;
+    }
+    .device-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--navy-dark);
+      line-height: 1.05;
+    }
+    .device-badge {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: rgba(240, 184, 46, 0.18);
+      color: var(--gold-text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .device-specs {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .device-pricing {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 10px 12px;
+      background: var(--bg-primary);
+      border-radius: 6px;
+      border: 1px solid rgba(240, 184, 46, 0.24);
+      gap: 10px;
+    }
+    .device-price-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .device-price-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+    .device-down-val {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--coral-dark);
+    }
+    .device-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .device-btn-plan {
+      padding: 10px 8px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(255, 90, 60, 0.35);
+      background: #ffffff;
+      color: var(--coral-dark);
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .device-btn-plan:hover {
+      background: var(--coral-mid);
+      border-color: var(--coral-mid);
+      color: #ffffff;
+    }
+    .device-btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 8px;
+      border-radius: 5px;
+      background: var(--coral-mid);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .device-btn-wa:hover { background: var(--coral-dark); }
+
+    .catalog-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      background: #ffffff;
+      border: 1px dashed rgba(255, 90, 60, 0.3);
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    #section-cta {
+      align-items: flex-end; background-size: cover; background-position: center;
+      background-image: url('lastimage.jpeg'); background-color: #132037; position: relative;
+    }
+    #section-cta::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,22,40,0.94) 0%, rgba(10,22,40,0.68) 50%, rgba(10,22,40,0.45) 100%);
+      z-index: 0;
+    }
+    #section-cta > * { position: relative; z-index: 1; }
+
+    .cta-content { width: 100%; max-width: 1180px; margin: 0 auto; min-width: 0; }
+    .cta-label {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-glow);
+      margin-bottom: 16px; display: flex; align-items: center; gap: 12px;
+    }
+    .cta-label::before { content: ''; width: 28px; height: 2px; background: var(--gold-glow); }
+    .cta-headline {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+      font-size: clamp(44px, 11vw, 150px); line-height: 0.88;
+      text-transform: uppercase; margin-bottom: 48px; color: #ffffff;
+    }
+    .cta-headline .line { display: block; }
+    .cta-headline .stroke { -webkit-text-stroke: 2px #ffffff; color: transparent; }
+    .cta-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 32px;
+    }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 14px;
+      background: linear-gradient(135deg, var(--coral-mid), var(--coral-light));
+      color: #ffffff; text-decoration: none; padding: 18px 36px;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; transition: transform 0.3s, box-shadow 0.3s;
+      border-radius: 4px; box-shadow: 0 8px 30px rgba(255,90,60,0.35);
+    }
+    .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(255,90,60,0.5); }
+    .footer-copy { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.72); text-align: right; line-height: 1.9; }
+
+    .whatsapp-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      width: 58px; height: 58px; background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 25px rgba(37,211,102,0.4); transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 10px 30px rgba(37,211,102,0.5); }
+    .whatsapp-float svg { width: 28px; height: 28px; fill: white; }
+
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--coral-mid), var(--gold-primary));
+      z-index: 210; width: 0%;
+    }
+
+    #section-overview { background: linear-gradient(180deg, #ffffff 0%, var(--bg-primary) 100%); }
+    #section-specs { background: linear-gradient(180deg, var(--bg-primary) 0%, #ffffff 100%); }
+    #section-features { background: linear-gradient(180deg, #ffffff 0%, var(--bg-tertiary) 100%); }
+    #section-quote { background: #ffffff; }
+    #section-categories { background: linear-gradient(180deg, var(--bg-tertiary) 0%, #ffffff 100%); }
+
+    @media (max-width: 1024px) {
+      .overview-grid,
+      .specs-grid { grid-template-columns: 1fr; gap: 36px; }
+      .features-grid,
+      .product-cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      nav, nav.scrolled { padding: 14px 18px; }
+      .nav-logo { font-size: 14px; letter-spacing: 0.2em; }
+      .hamburger { display: flex; }
+
+      .section { padding: 72px 18px; min-height: auto; }
+      #section-hero { padding: 96px 18px 44px; min-height: 100svh; }
+      .hero-inner { flex-direction: column; align-items: flex-start; gap: 24px; }
+      .hero-headline { font-size: clamp(50px, 16.5vw, 100px); }
+      .hero-headline .stroke { -webkit-text-stroke: 1.5px #ffffff; }
+      .hero-sub { display: none; }
+      .hero-mobile-actions { display: flex; }
+
+      /* --- STYLISH PREMIUM MOBILE SLIDING MENU --- */
+      .nav-right {
+        position: fixed; 
+        top: 0; 
+        right: 0; 
+        height: 100vh; 
+        height: 100dvh; 
+        width: 300px;
+        background: linear-gradient(160deg, #0a1628 0%, #132037 50%, #1a2d4a 100%);
+        flex-direction: column; 
+        justify-content: center;
+        padding: 80px 32px 40px; 
+        gap: 20px; 
+        transform: translateX(100%);
+        visibility: hidden; 
+        pointer-events: none;
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s ease; 
+        z-index: 150;
+        box-shadow: -10px 0 50px rgba(10, 22, 40, 0.5);
+        border-left: 1px solid rgba(255, 90, 60, 0.2);
+      }
+      .nav-right.mobile-open {
+        transform: translateX(0);
+        visibility: visible;
+        pointer-events: auto;
+      }
+      
+      .nav-right a { 
+        font-size: 14px; 
+        color: rgba(255, 255, 255, 0.9);
+        opacity: 1; 
+        font-weight: 700; 
+        letter-spacing: 0.15em; 
+        text-align: left; 
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        transition: color 0.2s, padding-left 0.2s;
+        position: relative;
+      }
+      .nav-right a::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%) scaleY(0);
+        width: 3px;
+        height: 18px;
+        background: var(--gold-primary);
+        border-radius: 2px;
+        transition: transform 0.25s ease;
+      }
+      .nav-right a:hover { color: var(--gold-glow); padding-left: 12px; }
+      .nav-right a:hover::before { transform: translateY(-50%) scaleY(1); }
+      
+      .nav-cta { 
+        margin-top: 20px; 
+        color: #ffffff !important; 
+        text-align: center;
+        padding: 16px;
+        border: none;
+        background: linear-gradient(135deg, var(--coral-dark), var(--coral-mid));
+        box-shadow: 0 8px 24px rgba(232, 73, 46, 0.3);
+        border-radius: 6px;
+        letter-spacing: 0.2em;
+      }
+      .nav-cta::before { display: none; }
+      .nav-cta:hover { padding-left: 0; transform: translateY(-2px); }
+
+      .overview-grid,
+      .specs-grid { gap: 28px; }
+      .stat-row { gap: 22px; margin-top: 24px; padding-top: 24px; }
+      .promise-card,
+      .calc-card { padding: 24px 18px; }
+
+      .calc-summary { grid-template-columns: 1fr 1fr; }
+      .calc-summary > div:last-child { grid-column: 1 / -1; }
+
+      .features-grid,
+      .product-cards-grid { grid-template-columns: 1fr; }
+
+      .modal-backdrop { padding: 10px; }
+      .modal-panel { max-height: 92vh; max-height: 92dvh; }
+      .modal-head { padding: 16px 18px; }
+      .modal-head h3 { font-size: 24px; }
+      .modal-controls { padding: 12px 18px; flex-direction: column; align-items: stretch; }
+      .modal-search-wrap { max-width: 100%; width: 100%; }
+      .modal-body { grid-template-columns: 1fr; padding: 14px 18px 20px; }
+
+      .cta-headline { font-size: clamp(40px, 12vw, 84px); margin-bottom: 32px; }
+      .cta-headline .stroke { -webkit-text-stroke: 1.5px #ffffff; }
+      #section-cta { padding-bottom: 102px; }
+      .cta-bottom { flex-direction: column; align-items: flex-start; gap: 18px; padding-top: 24px; }
+      .footer-copy { text-align: left; }
+      .whatsapp-float { bottom: 18px; right: 18px; width: 50px; height: 50px; }
+      .whatsapp-float svg { width: 24px; height: 24px; }
+    }
+
+    @media (max-width: 400px) {
+      .pill-btn { padding: 9px 6px; font-size: 11px; }
+      .phone-picker-price-pill { font-size: 14px; padding: 2px 7px; }
+      .device-pricing { flex-direction: column; gap: 4px; }
+      .device-pricing > div:last-child { text-align: left !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="progress-bar"></div>
+
+  <div class="hero-slider" aria-hidden="true">
+    <div class="slide active slide-bg-1" style="background-image: url('myimage.jpg');"></div>
+    <div class="slide slide-bg-2" style="background-image: url('twoimage.jpg');"></div>
+    <div class="slide slide-bg-3" style="background-image: url('threeimage.jpeg');"></div>
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <nav id="main-nav">
+    <a href="#section-hero" class="nav-logo">Savage iStore</a>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-right">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-right" id="nav-right">
+      <a href="#section-overview" data-section="section-overview">ℹ️ About</a>
+      <a href="#section-specs" data-section="section-specs">💳 Plans</a>
+      <a href="#section-features" data-section="section-features">⭐ Why Us</a>
+      <a href="#section-quote" data-section="section-quote">👁️ Vision</a>
+      <a href="#section-categories" data-section="section-categories">📱 Devices</a>
+      <a href="#section-cta" class="nav-cta" data-section="section-cta">🛒 Shop</a>
+    </div>
+  </nav>
+  <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+
+  <a href="https://wa.me/233594081301" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat with Savage iStore on WhatsApp" title="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+  </a>
+
+  <div id="scroll-container">
+
+    <!-- HERO -->
+    <section class="section" id="section-hero">
+      <div class="hero-inner">
+        <div>
+          <h1 class="hero-headline">
+            <span class="line">SAVAGE</span>
+            <span class="line"><span class="stroke">iSTORE</span></span>
+          </h1>
+          <div class="hero-mobile-actions">
+            <a href="#section-categories" class="cta-btn" style="padding: 13px 22px;">Browse Devices</a>
+            <a href="#section-specs" class="nav-cta" style="display:inline-flex;align-items:center;text-decoration:none;">Payment Plans</a>
+          </div>
+        </div>
+        <div class="hero-sub">
+          <p class="year">Elite Tech. Savage Deals.</p>
+          <p>We Buy ✦ We Sell ✦ We Deliver</p>
+          <p>Premium Gadgets For Everyone</p>
+          <p>Flexible Payment Options Available</p>
+          <div class="hero-dots" aria-label="Hero slide controls">
+            <button type="button" class="hero-dot active" data-slide="0" aria-label="Show slide 1"></button>
+            <button type="button" class="hero-dot" data-slide="1" aria-label="Show slide 2"></button>
+            <button type="button" class="hero-dot" data-slide="2" aria-label="Show slide 3"></button>
+          </div>
+          <a href="#section-overview" class="scroll-indicator">
+            <div class="scroll-line"></div>
+            <span>Explore</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="section-overview">
+      <div class="section-inner overview-grid">
+        <div>
+          <div class="section-tag">ℹ️ About Us</div>
+          <h2 class="section-title">We Buy.<br>We Sell.</h2>
+          <p class="section-body">Your trusted destination for premium Apple devices. From iPhones and iPads to MacBooks and accessories — we offer quality tech at unbeatable prices with flexible installment plans that work for you.</p>
+          <div class="stat-row">
+            <div class="stat"><span class="stat-val">500+</span><span class="stat-label">Products</span></div>
+            <div class="stat"><span class="stat-val">9.4k</span><span class="stat-label">Happy Clients</span></div>
+            <div class="stat"><span class="stat-val">6</span><span class="stat-label">Years Active</span></div>
+          </div>
+        </div>
+        <div class="promise-card">
+          <div class="promise-card-kicker">The Savage Standard</div>
+          <h3>Built Around Trust &amp; Flexibility</h3>
+          <ul class="promise-list">
+            <li><span class="promise-badge">✓</span><span><strong>Sell or Swap:</strong> Trade in your current Apple device for instant credit toward an upgrade.</span></li>
+            <li><span class="promise-badge">✓</span><span><strong>Inspected Hardware:</strong> Every device passes battery, display, Face ID, and network checks.</span></li>
+            <li><span class="promise-badge">✓</span><span><strong>Nationwide Delivery:</strong> Safe, tracked doorstep delivery with pay-on-pickup options available.</span></li>
+            <li><span class="promise-badge">✓</span><span><strong>Warranty Backed:</strong> Peace-of-mind coverage included free on qualifying devices.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENT PLANS & CUSTOM PHONE SELECTOR -->
+    <section class="section" id="section-specs">
+      <div class="section-inner specs-grid">
+        <div class="calc-card" aria-labelledby="calc-heading">
+          <div class="calc-header">
+            <h3 class="calc-title" id="calc-heading">Plan Estimator</h3>
+            <span class="calc-tag">Zero Hidden Fees</span>
+          </div>
+
+          <div class="calc-field">
+            <span class="calc-field-label" id="phone-picker-label">Select Your Phone or Device</span>
+            <div class="phone-picker" id="phone-picker">
+              <button type="button" class="phone-picker-trigger" id="phone-picker-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="phone-picker-label phone-picker-name">
+                <div class="phone-picker-value">
+                  <span class="phone-picker-dot" aria-hidden="true"></span>
+                  <div class="phone-picker-text">
+                    <span class="phone-picker-name" id="phone-picker-name">iPhone 15</span>
+                    <span class="phone-picker-meta" id="phone-picker-meta">iPhone 15 Series · 128GB – 512GB</span>
+                  </div>
+                </div>
+                <div class="phone-picker-right">
+                  <span class="phone-picker-price-pill" id="phone-picker-pill">₵5,000</span>
+                  <svg class="phone-picker-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </button>
+
+              <div class="phone-picker-menu" id="phone-picker-menu" role="listbox" aria-labelledby="phone-picker-label">
+                <div class="phone-picker-search-bar">
+                  <input type="search" id="phone-picker-search" class="phone-picker-search" placeholder="Search iPhone XR – 18, iPad, MacBook..." aria-label="Filter phone models">
+                </div>
+                <div class="phone-picker-list" id="phone-picker-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-field">
+            <label class="calc-field-label" for="calc-price">Estimated Device Price (GHS)</label>
+            <div class="calc-input-wrap">
+              <span class="calc-currency">₵</span>
+              <input type="number" id="calc-price" class="calc-input" min="200" step="50" value="5000">
+            </div>
+          </div>
+
+          <div class="calc-field">
+            <span class="calc-field-label">Down Payment</span>
+            <div class="pill-group" id="down-group" role="group" aria-label="Down payment percentage">
+              <button type="button" class="pill-btn active" data-down="40">40% Down</button>
+              <button type="button" class="pill-btn" data-down="50">50% Down</button>
+              <button type="button" class="pill-btn" data-down="60">60% Down</button>
+            </div>
+          </div>
+
+          <div class="calc-field">
+            <span class="calc-field-label">Duration</span>
+            <div class="pill-group" id="term-group" role="group" aria-label="Installment duration in months">
+              <button type="button" class="pill-btn" data-term="3">3 Months</button>
+              <button type="button" class="pill-btn active" data-term="6">6 Months</button>
+              <button type="button" class="pill-btn" data-term="12">12 Months</button>
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <div>
+              <div class="calc-stat-label">Down Payment</div>
+              <div class="calc-stat-val highlight" id="calc-deposit">₵2,000</div>
+            </div>
+            <div>
+              <div class="calc-stat-label">Balance</div>
+              <div class="calc-stat-val" id="calc-balance">₵3,000</div>
+            </div>
+            <div>
+              <div class="calc-stat-label">Monthly</div>
+              <div class="calc-stat-val highlight" id="calc-monthly">₵500 / mo</div>
+            </div>
+          </div>
+
+          <p class="calc-note">Select any phone from iPhone XR to the latest release to see its down payment. Exact prices vary by storage &amp; condition — confirm live stock on WhatsApp.</p>
+          <a id="calc-wa-link" href="https://wa.me/233594081301" target="_blank" rel="noopener noreferrer" class="btn-primary">Apply on WhatsApp →</a>
+        </div>
+
+        <div class="specs-content">
+          <div class="section-tag">💳 Payment Plans</div>
+          <h2 class="section-title">Flexible<br>Payments</h2>
+          <ul class="specs-list">
+            <li><span class="spec-name">Down Payment</span><span class="spec-val">As low as 40%</span></li>
+            <li><span class="spec-name">Monthly Plans</span><span class="spec-val">3, 6, 12 Months</span></li>
+            <li><span class="spec-name">Duration</span><span class="spec-val">Flexible Terms</span></li>
+            <li><span class="spec-name">Hidden Fees</span><span class="spec-val">Absolutely None</span></li>
+            <li><span class="spec-name">Approval</span><span class="spec-val">Fast &amp; Simple</span></li>
+            <li><span class="spec-name">Warranty</span><span class="spec-val">Included Free</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="section" id="section-features">
+      <div class="section-inner">
+        <div class="section-tag">⭐ Why Savage</div>
+        <h2 class="section-title">Why Choose Us</h2>
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-num">01</div>
+            <div class="feature-name">Trusted Devices</div>
+            <div class="feature-desc">Every gadget is verified and tested for quality assurance before it reaches you.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-num">02</div>
+            <div class="feature-name">Flexible Payments</div>
+            <div class="feature-desc">Installment plans designed to fit your budget comfortably with transparent terms.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-num">03</div>
+            <div class="feature-name">Customer First</div>
+            <div class="feature-desc">Dedicated support from device selection through setup and after-sales care.</div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-num">04</div>
+            <div class="feature-name">Fast Delivery</div>
+            <div class="feature-desc">Quick, safe, and reliable delivery straight to your home or office.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISION -->
+    <section class="section" id="section-quote">
+      <div class="section-inner">
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <p class="quote-text">Technology should be powerful, accessible, and within reach.</p>
+        <p class="quote-attr"><strong>Savage iStore</strong> — Since 2021</p>
+      </div>
+    </section>
+
+    <!-- DEVICES -->
+    <section class="section" id="section-categories">
+      <div class="section-inner">
+        <div class="categories-header">
+          <div>
+            <div class="section-tag">📱 Our Range</div>
+            <h2 class="section-title">Premium Devices</h2>
+          </div>
+          <p class="categories-sub">Click <strong>View Models</strong> on any category to browse every model (from iPhone XR to the latest release), check down payments, or order on WhatsApp.</p>
+        </div>
+
+        <div class="product-cards-grid">
+          <button type="button" class="product-card" data-category="iphones">
+            <div class="product-card-media">
+              <img src="all%20iphone.jpeg" alt="Collection of iPhone models" loading="lazy">
+            </div>
+            <div class="product-card-info">
+              <div>
+                <div class="product-card-name">iPhones</div>
+                <div class="product-card-desc">iPhone XR to Latest Series</div>
+              </div>
+              <span class="product-card-action">View Models →</span>
+            </div>
+          </button>
+
+          <button type="button" class="product-card" data-category="ipads">
+            <div class="product-card-media">
+              <img src="ipad.jpg" alt="Apple iPad lineup" loading="lazy">
+            </div>
+            <div class="product-card-info">
+              <div>
+                <div class="product-card-name">iPads</div>
+                <div class="product-card-desc">Pro · Air · Mini · Standard</div>
+              </div>
+              <span class="product-card-action">View Models →</span>
+            </div>
+          </button>
+
+          <button type="button" class="product-card" data-category="laptops">
+            <div class="product-card-media">
+              <img src="macbook.jpg" alt="Apple MacBook Pro and Air laptops" loading="lazy">
+            </div>
+            <div class="product-card-info">
+              <div>
+                <div class="product-card-name">Laptops</div>
+                <div class="product-card-desc">MacBook Air &amp; Pro Series</div>
+              </div>
+              <span class="product-card-action">View Models →</span>
+            </div>
+          </button>
+
+          <button type="button" class="product-card" data-category="accessories">
+            <div class="product-card-media">
+              <img src="AirPods-Case-Lightning-cable.jpg" alt="AirPods, cases, and Apple charging cables" loading="lazy">
+            </div>
+            <div class="product-card-info">
+              <div>
+                <div class="product-card-name">Accessories</div>
+                <div class="product-card-desc">AirPods · Chargers · Cases</div>
+              </div>
+              <span class="product-card-action">View Models →</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" id="section-cta">
+      <div class="cta-content">
+        <p class="cta-label">Own the future</p>
+        <h2 class="cta-headline"><span class="line">Acquire</span><span class="line stroke">Your Device</span></h2>
+        <div class="cta-bottom">
+          <a href="https://wa.me/233594081301?text=Hi%20Savage%20iStore%2C%20I%27d%20like%20to%20shop%20for%20a%20device." target="_blank" rel="noopener noreferrer" class="cta-btn">
+            Shop Now
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <div class="footer-copy">
+            <p>Savage iStore</p>
+            <p>&copy; <span id="footer-year"></span> All rights reserved</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW MODELS MODAL -->
+  <div class="modal-backdrop" id="catalog-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <div class="modal-head-kicker">Savage iStore Catalog</div>
+          <h3 id="modal-title">Browse Devices</h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close device list">&times;</button>
+      </div>
+      <div class="modal-controls">
+        <div class="modal-tabs" id="modal-tabs" role="tablist" aria-label="Device categories">
+          <button type="button" class="modal-tab active" data-tab="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="modal-tab" data-tab="iphones" role="tab" aria-selected="false">iPhones (XR – Latest)</button>
+          <button type="button" class="modal-tab" data-tab="ipads" role="tab" aria-selected="false">iPads</button>
+          <button type="button" class="modal-tab" data-tab="laptops" role="tab" aria-selected="false">Laptops</button>
+          <button type="button" class="modal-tab" data-tab="accessories" role="tab" aria-selected="false">Accessories</button>
+        </div>
+        <div class="modal-search-wrap">
+          <input type="search" id="modal-search" class="modal-search" placeholder="Search model (e.g. XR, 16 Pro)..." aria-label="Search models">
+          <span class="modal-count" id="modal-count"></span>
+        </div>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const WA_NUMBER = '233594081301';
+
+      const DEVICE_CATALOG = [
+        { id: 'iphone-xr', category: 'iphones', group: 'iPhone XR & XS Series', name: 'iPhone XR', badge: 'Certified Pre-Owned', specs: '64GB · 128GB · 256GB | 6.1" Liquid Retina', price: 1700 },
+        { id: 'iphone-xs', category: 'iphones', group: 'iPhone XR & XS Series', name: 'iPhone XS', badge: 'Certified Pre-Owned', specs: '64GB · 256GB · 512GB | 5.8" Super Retina OLED', price: 2200 },
+        { id: 'iphone-xs-max', category: 'iphones', group: 'iPhone XR & XS Series', name: 'iPhone XS Max', badge: 'Certified Pre-Owned', specs: '64GB · 256GB · 512GB | 6.5" Super Retina OLED', price: 2500 },
+        { id: 'iphone-11', category: 'iphones', group: 'iPhone 11 Series', name: 'iPhone 11', badge: 'Popular Pick', specs: '64GB · 128GB · 256GB | Dual 12MP Camera', price: 2700 },
+        { id: 'iphone-11-pro', category: 'iphones', group: 'iPhone 11 Series', name: 'iPhone 11 Pro', badge: 'Certified Pre-Owned', specs: '64GB · 256GB · 512GB | Triple Camera', price: 3000 },
+        { id: 'iphone-11-pro-max', category: 'iphones', group: 'iPhone 11 Series', name: 'iPhone 11 Pro Max', badge: 'Certified Pre-Owned', specs: '64GB · 256GB · 512GB | 6.5" OLED', price: 3500 },
+        { id: 'iphone-se-2', category: 'iphones', group: 'iPhone SE Series', name: 'iPhone SE (2nd & 3rd Gen)', badge: 'Compact Value', specs: '64GB · 128GB · 256GB | Touch ID · 5G (3rd Gen)', price: 1500 },
+        { id: 'iphone-12-mini', category: 'iphones', group: 'iPhone 12 Series', name: 'iPhone 12 mini', badge: '5G Ready', specs: '64GB · 128GB · 256GB | 5.4" Super Retina XDR', price: 2500 },
+        { id: 'iphone-12', category: 'iphones', group: 'iPhone 12 Series', name: 'iPhone 12', badge: '5G Ready', specs: '64GB · 128GB · 256GB | 6.1" OLED · MagSafe', price: 2900 },
+        { id: 'iphone-12-pro', category: 'iphones', group: 'iPhone 12 Series', name: 'iPhone 12 Pro', badge: '40% Down Eligible', specs: '128GB · 256GB · 512GB | LiDAR · Stainless Steel', price: 3500 },
+        { id: 'iphone-12-pro-max', category: 'iphones', group: 'iPhone 12 Series', name: 'iPhone 12 Pro Max', badge: '40% Down Eligible', specs: '128GB · 256GB · 512GB | 6.7" Pro Display', price: 4100 },
+        { id: 'iphone-13-mini', category: 'iphones', group: 'iPhone 13 Series', name: 'iPhone 13 mini', badge: 'Best Value', specs: '128GB · 256GB · 512GB | A15 Bionic', price: 2900 },
+        { id: 'iphone-13', category: 'iphones', group: 'iPhone 13 Series', name: 'iPhone 13', badge: 'Best Seller', specs: '128GB · 256GB · 512GB | Cinematic Mode', price: 3500 },
+        { id: 'iphone-13-pro', category: 'iphones', group: 'iPhone 13 Series', name: 'iPhone 13 Pro', badge: '120Hz ProMotion', specs: '128GB · 256GB · 512GB · 1TB | ProRAW', price: 4000 },
+        { id: 'iphone-13-pro-max', category: 'iphones', group: 'iPhone 13 Series', name: 'iPhone 13 Pro Max', badge: '120Hz ProMotion', specs: '128GB · 256GB · 512GB · 1TB | 6.7" OLED', price: 4500 },
+        { id: 'iphone-14', category: 'iphones', group: 'iPhone 14 Series', name: 'iPhone 14', badge: '40% Down Eligible', specs: '128GB · 256GB · 512GB | Crash Detection', price: 4000 },
+        { id: 'iphone-14-plus', category: 'iphones', group: 'iPhone 14 Series', name: 'iPhone 14 Plus', badge: 'All-Day Battery', specs: '128GB · 256GB · 512GB | 6.7" Display', price: 4500 },
+        { id: 'iphone-14-pro', category: 'iphones', group: 'iPhone 14 Series', name: 'iPhone 14 Pro', badge: 'Dynamic Island', specs: '128GB · 256GB · 512GB · 1TB | 48MP Main', price: 5300 },
+        { id: 'iphone-14-pro-max', category: 'iphones', group: 'iPhone 14 Series', name: 'iPhone 14 Pro Max', badge: 'Dynamic Island', specs: '128GB · 256GB · 512GB · 1TB | 6.7" Always-On', price: 6000 },
+        { id: 'iphone-15', category: 'iphones', group: 'iPhone 15 Series', name: 'iPhone 15', badge: 'USB-C · New & Used', specs: '128GB · 256GB · 512GB | 48MP · Dynamic Island', price: 5000 },
+        { id: 'iphone-15-plus', category: 'iphones', group: 'iPhone 15 Series', name: 'iPhone 15 Plus', badge: 'USB-C · New & Used', specs: '128GB · 256GB · 512GB | 6.7" Super Retina', price: 5700 },
+        { id: 'iphone-15-pro', category: 'iphones', group: 'iPhone 15 Series', name: 'iPhone 15 Pro', badge: 'Titanium · A17 Pro', specs: '128GB · 256GB · 512GB · 1TB | Action Button', price: 7200 },
+        { id: 'iphone-15-pro-max', category: 'iphones', group: 'iPhone 15 Series', name: 'iPhone 15 Pro Max', badge: '5x Telephoto', specs: '256GB · 512GB · 1TB | Titanium · 6.7"', price: 8400 },
+        { id: 'iphone-16e', category: 'iphones', group: 'iPhone 16 Series', name: 'iPhone 16e', badge: 'Apple Intelligence', specs: '128GB · 256GB · 512GB | A18 Chip · USB-C', price: 5000 },
+        { id: 'iphone-16', category: 'iphones', group: 'iPhone 16 Series', name: 'iPhone 16', badge: 'Brand New & UK Used', specs: '128GB · 256GB · 512GB | Camera Control · A18', price: 6800 },
+        { id: 'iphone-16-plus', category: 'iphones', group: 'iPhone 16 Series', name: 'iPhone 16 Plus', badge: 'Brand New & UK Used', specs: '128GB · 256GB · 512GB | 6.7" · A18 Chip', price: 8500 },
+        { id: 'iphone-16-pro', category: 'iphones', group: 'iPhone 16 Series', name: 'iPhone 16 Pro', badge: '4K 120fps Dolby', specs: '128GB – 1TB | 6.3" ProMotion · A18 Pro', price: 9200 },
+        { id: 'iphone-16-pro-max', category: 'iphones', group: 'iPhone 16 Series', name: 'iPhone 16 Pro Max', badge: 'Brand New & UK Used', specs: '256GB · 512GB · 1TB | 6.9" Titanium · A18 Pro', price: 10500 },
+        { id: 'iphone-17e', category: 'iphones', group: 'iPhone 17 Series', name: 'iPhone 17e', badge: 'A19 Chip', specs: '128GB · 256GB · 512GB | 6.1" · 48MP Camera', price: 7800 },
+        { id: 'iphone-17', category: 'iphones', group: 'iPhone 17 Series', name: 'iPhone 17', badge: '120Hz ProMotion', specs: '128GB · 256GB · 512GB | 6.3" · Dual 48MP', price: 11500 },
+        { id: 'iphone-air', category: 'iphones', group: 'iPhone 17 Series', name: 'iPhone Air', badge: 'Ultra-Slim Titanium', specs: '256GB · 512GB · 1TB | 5.6mm · 6.5" A19 Pro', price: 12800 },
+        { id: 'iphone-17-pro', category: 'iphones', group: 'iPhone 17 Series', name: 'iPhone 17 Pro', badge: 'A19 Pro Flagship', specs: '256GB · 512GB · 1TB | 6.3" ProMotion', price: 14800 },
+        { id: 'iphone-17-pro-max', category: 'iphones', group: 'iPhone 17 Series', name: 'iPhone 17 Pro Max', badge: 'A19 Pro Flagship', specs: '256GB · 512GB · 1TB | 6.9" ProMotion', price: 16500 },
+        { id: 'iphone-18-pro', category: 'iphones', group: 'iPhone 18 Series (Latest)', name: 'iPhone 18 Pro', badge: 'Latest Release', specs: '256GB – 1TB | A20 Pro · 48MP Variable Aperture', price: 19500 },
+        { id: 'iphone-18-pro-max', category: 'iphones', group: 'iPhone 18 Series (Latest)', name: 'iPhone 18 Pro Max', badge: 'Latest Flagship', specs: '256GB – 1TB | 6.9" · A20 Pro · Vapor Cooled', price: 21800 },
+        { id: 'iphone-duo', category: 'iphones', group: 'iPhone 18 Series (Latest)', name: 'iPhone Duo (Foldable)', badge: 'First Foldable', specs: '512GB · 1TB | 7.6" Inner + 5.4" Cover · A20 Pro', price: 27500 },
+        { id: 'ipad-standard', category: 'ipads', group: 'iPad Lineup', name: 'iPad (10th / 11th Gen)', badge: 'Everyday Value', specs: '64GB · 128GB · 256GB | 10.9"–11" Liquid Retina', price: 5400 },
+        { id: 'ipad-mini', category: 'ipads', group: 'iPad Lineup', name: 'iPad mini (A17 Pro)', badge: 'Compact Power', specs: '128GB · 256GB · 512GB | 8.3" · Apple Pencil Pro', price: 6800 },
+        { id: 'ipad-air', category: 'ipads', group: 'iPad Lineup', name: 'iPad Air (M2 / M3)', badge: '40% Down Eligible', specs: '11" & 13" | 128GB – 1TB · Wi-Fi & Cellular', price: 9200 },
+        { id: 'ipad-pro', category: 'ipads', group: 'iPad Lineup', name: 'iPad Pro (M4 OLED)', badge: 'Creator Flagship', specs: '11" & 13" | Ultra Retina XDR · 256GB – 2TB', price: 14500 },
+        { id: 'macbook-air-m1', category: 'laptops', group: 'MacBook Lineup', name: 'MacBook Air M1 / M2', badge: 'Student & Pro', specs: '13.3" & 13.6" | 8GB–16GB RAM · 256GB–512GB SSD', price: 9500 },
+        { id: 'macbook-air-m3-m4', category: 'laptops', group: 'MacBook Lineup', name: 'MacBook Air (M3 / M4)', badge: 'Popular Pick', specs: '13" & 15" | 16GB–24GB Unified Memory · MagSafe 3', price: 14200 },
+        { id: 'macbook-pro-14', category: 'laptops', group: 'MacBook Lineup', name: 'MacBook Pro 14"', badge: 'Pro Performance', specs: 'M3 / M4 Pro | Liquid Retina XDR · 512GB – 1TB', price: 21000 },
+        { id: 'macbook-pro-16', category: 'laptops', group: 'MacBook Lineup', name: 'MacBook Pro 16"', badge: 'Studio Power', specs: 'M3 / M4 Pro & Max | 1TB+ SSD · All-Day Battery', price: 26500 },
+        { id: 'airpods-4', category: 'accessories', group: 'Apple Accessories', name: 'AirPods (3rd / 4th Gen)', badge: 'In Stock', specs: 'Spatial Audio · USB-C Charging Case · ANC Option', price: 1800 },
+        { id: 'airpods-pro-2', category: 'accessories', group: 'Apple Accessories', name: 'AirPods Pro (2nd Gen USB-C)', badge: 'Best Seller', specs: 'Active Noise Cancellation · MagSafe Case', price: 2600 },
+        { id: 'airpods-max', category: 'accessories', group: 'Apple Accessories', name: 'AirPods Max (USB-C)', badge: 'Studio Audio', specs: 'Over-Ear ANC · Lossless USB-C Audio', price: 6200 },
+        { id: 'apple-watch', category: 'accessories', group: 'Apple Accessories', name: 'Apple Watch Series & Ultra', badge: '40% Down Eligible', specs: 'Series 9 / 10 / 11 & Ultra | GPS & Cellular', price: 4800 },
+        { id: 'chargers-cases', category: 'accessories', group: 'Apple Accessories', name: 'MagSafe, Chargers & Cases', badge: 'Genuine Apple', specs: '20W / 35W / 70W Adapters · Braided Cables · Cases', price: 450 }
+      ];
+
+      function formatGHS(value) {
+        return '₵' + Math.round(value).toLocaleString('en-US');
+      }
+
+      const yearEl = document.getElementById('footer-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const slides = Array.from(document.querySelectorAll('.hero-slider .slide'));
+      const dots = Array.from(document.querySelectorAll('.hero-dot'));
+      let currentSlide = 0;
+      let sliderTimer = null;
+
+      function goToSlide(index) {
+        slides[currentSlide].classList.remove('active');
+        if (dots[currentSlide]) dots[currentSlide].classList.remove('active');
+        currentSlide = (index + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+        if (dots[currentSlide]) dots[currentSlide].classList.add('active');
+      }
+
+      function startSlider() {
+        stopSlider();
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        sliderTimer = setInterval(() => goToSlide(currentSlide + 1), 4500);
+      }
+
+      function stopSlider() {
+        if (sliderTimer) {
+          clearInterval(sliderTimer);
+          sliderTimer = null;
+        }
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          goToSlide(Number(dot.dataset.slide));
+          startSlider();
+        });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopSlider();
+        else startSlider();
+      });
+      startSlider();
+
+      const hamburger = document.getElementById('hamburger');
+      const navRight = document.getElementById('nav-right');
+      const navBackdrop = document.getElementById('nav-backdrop');
+
+      function setMenuOpen(isOpen) {
+        navRight.classList.toggle('mobile-open', isOpen);
+        hamburger.classList.toggle('open', isOpen);
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+        navBackdrop.classList.toggle('visible', isOpen);
+      }
+
+      hamburger.addEventListener('click', () => {
+        setMenuOpen(!navRight.classList.contains('mobile-open'));
+      });
+      navBackdrop.addEventListener('click', () => setMenuOpen(false));
+      navRight.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      const mainNav = document.getElementById('main-nav');
+      const progressBar = document.getElementById('progress-bar');
+
+      function updateScrollUI() {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = scrollable > 0 ? Math.min(Math.max(window.scrollY / scrollable, 0), 1) * 100 : 0;
+        progressBar.style.width = pct + '%';
+        mainNav.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.45);
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      window.addEventListener('resize', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      const navLinks = Array.from(document.querySelectorAll('.nav-right a[data-section]'));
+      const observedSections = navLinks
+        .map((link) => document.getElementById(link.dataset.section))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window && observedSections.length) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              navLinks.forEach((link) => {
+                link.classList.toggle('nav-active', link.dataset.section === entry.target.id);
+              });
+            }
+          });
+        }, { rootMargin: '-35% 0px -45% 0px' });
+
+        observedSections.forEach((sec) => observer.observe(sec));
+      }
+
+      const phonePicker = document.getElementById('phone-picker');
+      const phonePickerTrigger = document.getElementById('phone-picker-trigger');
+      const phonePickerSearch = document.getElementById('phone-picker-search');
+      const phonePickerList = document.getElementById('phone-picker-list');
+      const phonePickerName = document.getElementById('phone-picker-name');
+      const phonePickerMeta = document.getElementById('phone-picker-meta');
+      const phonePickerPill = document.getElementById('phone-picker-pill');
+
+      const priceInput = document.getElementById('calc-price');
+      const downButtons = Array.from(document.querySelectorAll('#down-group .pill-btn'));
+      const termButtons = Array.from(document.querySelectorAll('#term-group .pill-btn'));
+      const depositEl = document.getElementById('calc-deposit');
+      const balanceEl = document.getElementById('calc-balance');
+      const monthlyEl = document.getElementById('calc-monthly');
+      const calcWaLink = document.getElementById('calc-wa-link');
+
+      let selectedDeviceId = 'iphone-15';
+      let downPct = 40;
+      let termMonths = 6;
+
+      function setPickerOpen(isOpen) {
+        phonePicker.classList.toggle('open', isOpen);
+        phonePickerTrigger.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) {
+          phonePickerSearch.value = '';
+          renderPhoneOptions('');
+          setTimeout(() => phonePickerSearch.focus(), 20);
+        }
+      }
+
+      function renderPhoneOptions(query) {
+        const q = query.trim().toLowerCase();
+        const matches = DEVICE_CATALOG.filter((item) =>
+          !q
+          || item.name.toLowerCase().includes(q)
+          || item.group.toLowerCase().includes(q)
+          || item.specs.toLowerCase().includes(q)
+        );
+
+        const groups = new Map();
+        matches.forEach((item) => {
+          if (!groups.has(item.group)) groups.set(item.group, []);
+          groups.get(item.group).push(item);
+        });
+
+        let html = '';
+        groups.forEach((items, groupName) => {
+          html += `<div class="phone-picker-group">${groupName}</div>`;
+          items.forEach((item) => {
+            const isSel = item.id === selectedDeviceId ? ' selected' : '';
+            const downAmt = formatGHS(item.price * (downPct / 100));
+            html += `
+              <button type="button" class="phone-picker-option${isSel}" role="option" aria-selected="${item.id === selectedDeviceId}" data-id="${item.id}">
+                <div class="phone-opt-left">
+                  <span class="phone-opt-name">${item.name}</span>
+                  <span class="phone-opt-sub">${item.specs}</span>
+                </div>
+                <div class="phone-opt-right">
+                  <span class="phone-opt-price">${formatGHS(item.price)}</span>
+                  <span class="phone-opt-down">${downPct}% down: ${downAmt}</span>
+                </div>
+              </button>
+            `;
+          });
+        });
+
+        if (!q || 'custom'.includes(q)) {
+          html += `
+            <div class="phone-picker-group">Other</div>
+            <button type="button" class="phone-picker-option${selectedDeviceId === 'custom' ? ' selected' : ''}" role="option" aria-selected="${selectedDeviceId === 'custom'}" data-id="custom">
+              <div class="phone-opt-left">
+                <span class="phone-opt-name">Custom Device / Quoted Price</span>
+                <span class="phone-opt-sub">Enter any GHS price below</span>
+              </div>
+              <div class="phone-opt-right">
+                <span class="phone-opt-price">Custom</span>
+              </div>
+            </button>
+          `;
+        }
+
+        if (!html) {
+          html = '<div class="phone-picker-empty">No matching device found. Try "XR", "15 Pro", "iPad", or "MacBook".</div>';
+        }
+
+        phonePickerList.innerHTML = html;
+        phonePickerList.querySelectorAll('.phone-picker-option').forEach((opt) => {
+          opt.addEventListener('click', () => {
+            selectDeviceForPlan(opt.dataset.id, false);
+            setPickerOpen(false);
+            phonePickerTrigger.focus();
+          });
+        });
+      }
+
+      function updatePickerHeader(price) {
+        const dev = DEVICE_CATALOG.find((item) => item.id === selectedDeviceId);
+        if (dev) {
+          phonePickerName.textContent = dev.name;
+          phonePickerMeta.textContent = `${dev.group} · ${dev.badge}`;
+          phonePickerPill.textContent = formatGHS(price);
+        } else {
+          phonePickerName.textContent = 'Custom Device / Quoted Price';
+          phonePickerMeta.textContent = 'Custom GHS amount';
+          phonePickerPill.textContent = formatGHS(price);
+        }
+      }
+
+      function updateCalculator() {
+        const raw = Number(priceInput.value);
+        const price = Number.isFinite(raw) && raw > 0 ? raw : 0;
+        const deposit = price * (downPct / 100);
+        const balance = Math.max(price - deposit, 0);
+        const monthly = termMonths > 0 ? balance / termMonths : 0;
+
+        depositEl.textContent = formatGHS(deposit);
+        balanceEl.textContent = formatGHS(balance);
+        monthlyEl.textContent = formatGHS(monthly) + ' / mo';
+
+        updatePickerHeader(price);
+
+        const selectedDevice = DEVICE_CATALOG.find((item) => item.id === selectedDeviceId);
+        const deviceLabel = selectedDevice ? selectedDevice.name : 'a custom device';
+
+        const msg = `Hi Savage iStore, I'd like an installment plan for ${deviceLabel}: Price ${formatGHS(price)}, ${downPct}% Down (${formatGHS(deposit)}), Balance ${formatGHS(balance)} over ${termMonths} Months (~${formatGHS(monthly)}/mo).`;
+        calcWaLink.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+        calcWaLink.textContent = selectedDevice
+          ? `Apply for ${selectedDevice.name} on WhatsApp →`
+          : 'Apply on WhatsApp →';
+      }
+
+      function selectDeviceForPlan(deviceId, shouldScroll) {
+        selectedDeviceId = deviceId;
+        const device = DEVICE_CATALOG.find((item) => item.id === deviceId);
+        if (device) {
+          priceInput.value = device.price;
+        }
+        updateCalculator();
+        if (shouldScroll) {
+          document.getElementById('section-specs').scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+
+      phonePickerTrigger.addEventListener('click', () => {
+        setPickerOpen(!phonePicker.classList.contains('open'));
+      });
+      phonePickerSearch.addEventListener('input', () => {
+        renderPhoneOptions(phonePickerSearch.value);
+      });
+      document.addEventListener('click', (e) => {
+        if (!phonePicker.contains(e.target) && phonePicker.classList.contains('open')) {
+          setPickerOpen(false);
+        }
+      });
+
+      priceInput.addEventListener('input', updateCalculator);
+
+      downButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          downButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          downPct = Number(btn.dataset.down);
+          updateCalculator();
+        });
+      });
+
+      termButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          termButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          termMonths = Number(btn.dataset.term);
+          updateCalculator();
+        });
+      });
+
+      renderPhoneOptions('');
+      updateCalculator();
+
+      const modal = document.getElementById('catalog-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+      const modalClose = document.getElementById('modal-close');
+      const modalTabs = Array.from(document.querySelectorAll('#modal-tabs .modal-tab'));
+      const modalSearch = document.getElementById('modal-search');
+      const modalCount = document.getElementById('modal-count');
+
+      const CATEGORY_TITLES = {
+        all: 'All Devices',
+        iphones: 'iPhones (XR – Latest)',
+        ipads: 'iPads',
+        laptops: 'MacBook Laptops',
+        accessories: 'Apple Accessories'
+      };
+
+      let activeModalCategory = 'all';
+      let lastFocusedEl = null;
+
+      function renderModalCatalog() {
+        const q = modalSearch.value.trim().toLowerCase();
+        const filtered = DEVICE_CATALOG.filter((item) => {
+          const matchesCat = activeModalCategory === 'all' || item.category === activeModalCategory;
+          const matchesQuery = !q
+            || item.name.toLowerCase().includes(q)
+            || item.group.toLowerCase().includes(q)
+            || item.specs.toLowerCase().includes(q);
+          return matchesCat && matchesQuery;
+        });
+
+        modalCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'model' : 'models'}`;
+
+        if (!filtered.length) {
+          modalBody.innerHTML = '<div class="catalog-empty">No matching models found. Try another search or switch category tabs.</div>';
+          return;
+        }
+
+        modalBody.innerHTML = filtered.map((item) => {
+          const minDown = Math.round(item.price * 0.4);
+          const waText = encodeURIComponent(`Hi Savage iStore, I'm interested in the ${item.name} (est. ${formatGHS(item.price)} / from ${formatGHS(minDown)} down). Is it available?`);
+          return `
+            <article class="device-card">
+              <div>
+                <div class="device-card-top">
+                  <div>
+                    <div class="device-gen">${item.group}</div>
+                    <h4 class="device-name">${item.name}</h4>
+                  </div>
+                  <span class="device-badge">${item.badge}</span>
+                </div>
+                <p class="device-specs" style="margin-top:8px;">${item.specs}</p>
+              </div>
+              <div>
+                <div class="device-pricing">
+                  <div>
+                    <div class="device-price-label">Est. Price</div>
+                    <div class="device-price-val">${formatGHS(item.price)}</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div class="device-price-label">40% Down</div>
+                    <div class="device-down-val">From ${formatGHS(minDown)}</div>
+                  </div>
+                </div>
+                <div class="device-actions" style="margin-top:10px;">
+                  <button type="button" class="device-btn-plan" data-select-id="${item.id}">Select Plan</button>
+                  <a class="device-btn-wa" href="https://wa.me/${WA_NUMBER}?text=${waText}" target="_blank" rel="noopener noreferrer">Order Now</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        modalBody.querySelectorAll('.device-btn-plan').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.selectId;
+            closeModal();
+            selectDeviceForPlan(id, true);
+          });
+        });
+      }
+
+      function setModalCategory(cat) {
+        activeModalCategory = cat;
+        modalTitle.textContent = CATEGORY_TITLES[cat] || 'Browse Devices';
+        modalTabs.forEach((tab) => {
+          const isMatch = tab.dataset.tab === cat;
+          tab.classList.toggle('active', isMatch);
+          tab.setAttribute('aria-selected', String(isMatch));
+        });
+        renderModalCatalog();
+      }
+
+      function openModal(category) {
+        lastFocusedEl = document.activeElement;
+        modalSearch.value = '';
+        setModalCategory(category);
+        modal.hidden = false;
+        modal.classList.add('open');
+        document.body.classList.add('modal-open');
+        modalClose.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.hidden = true;
+        document.body.classList.remove('modal-open');
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+          lastFocusedEl.focus();
+        }
+      }
+
+      document.querySelectorAll('.product-card[data-category]').forEach((card) => {
+        card.addEventListener('click', () => openModal(card.dataset.category));
+      });
+
+      modalTabs.forEach((tab) => {
+        tab.addEventListener('click', () => setModalCategory(tab.dataset.tab));
+      });
+
+      modalSearch.addEventListener('input', renderModalCatalog);
+      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (phonePicker.classList.contains('open')) {
+            setPickerOpen(false);
+            phonePickerTrigger.focus();
+          }
+          if (modal.classList.contains('open')) closeModal();
+          if (navRight.classList.contains('mobile-open')) setMenuOpen(false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
